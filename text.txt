@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Victory Land Federal School - Physics Conceptual Test</title>
+
+<!-- Tailwind CSS (CDN မှ တစ်ဆင့် ပေါ့ပါးသော UI ရယူရန်) -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- MathJax (သင်္ချာနှင့် ရူပဗေဒညီမျှခြင်းများ သေချာမှန်ကန်စွာပေါ်စေရန်) -->
+<script>
+    window.MathJax = {
+        tex: {
+            inlineMath: [['$', '$'], ['\\(', '\\)']],
+            displayMath: [['$$', '$$'], ['\\[', '\\]']]
+        }
+    };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Pyidaungsu:wght@400;700&display=swap');
+    body {
+        background-color: #f3faf6;
+        font-family: 'Pyidaungsu', Arial, sans-serif;
+    }
+</style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+<!-- Header UI -->
+<header class="bg-gradient-to-r from-emerald-800 to-teal-800 text-white py-10 px-4 text-center shadow-md">
+    <h1 class="text-3xl md:text-4xl font-extrabold tracking-wider">Victory Land Federal School</h1>
+    <h2 class="text-xl md:text-2xl font-medium mt-2 text-emerald-100">Physics Conceptual Test (50 Marks)</h2>
+    <p class="text-sm mt-2 text-emerald-200/80">အေးဆေးတည်ငြိမ်စွာဖြင့် အကောင်းဆုံး ဖြေဆိုနိုင်ပါသည်</p>
+</header>
+
+<!-- Main Section -->
+<main class="flex-grow container mx-auto px-4 py-8 max-w-4xl">
+
+    <!-- 1. ကျောင်းသား ID ဝင်ရောက်သည့်အပိုင်း -->
+    <div id="login-card" class="bg-white rounded-2xl p-8 shadow-xl border border-emerald-50 max-w-md mx-auto">
+        <div class="text-center mb-6">
+            <div class="inline-flex p-3 bg-emerald-50 rounded-full text-emerald-600 mb-2 text-2xl">🔑</div>
+            <h3 class="text-xl font-bold text-emerald-900">ကျောင်းသားအချက်အလက်</h3>
+        </div>
+        
+        <div class="mb-5">
+            <label class="block text-sm font-semibold text-gray-600 mb-2 text-center">Student ID ကို ရိုက်ထည့်ပါ (ဥပမာ - 11MM-001)</label>
+            <input type="text" id="student-id" placeholder="11MM-001" 
+                   class="w-full px-4 py-3 border-2 border-emerald-100 rounded-xl focus:border-emerald-500 focus:outline-none uppercase text-center font-bold text-lg tracking-widest transition-all">
+        </div>
+
+        <!-- ID မှန်မှ ပေါ်လာမည့် နာမည်ပြကွက် -->
+        <div id="name-panel" class="hidden mb-6 p-4 bg-emerald-50/50 border border-emerald-100 rounded-xl text-center">
+            <p class="text-xs text-emerald-700 font-semibold uppercase tracking-wider">ကျောင်းသားအမည်</p>
+            <p id="student-name" class="text-lg font-bold text-emerald-950 mt-1"></p>
+        </div>
+
+        <button id="start-btn" disabled 
+                class="w-full bg-gray-200 text-gray-400 font-bold py-3.5 px-4 rounded-xl cursor-not-allowed transition-all duration-300 text-lg">
+            စတင်ဖြေဆိုရန်
+        </button>
+        <p id="alert-msg" class="text-red-500 text-sm mt-3 text-center font-medium"></p>
+    </div>
+
+    <!-- 2. စာမေးပွဲမေးခွန်းများဖြေဆိုသည့် အပိုင်း -->
+    <div id="exam-card" class="hidden space-y-6">
+        <!-- အပေါ်ဘက် Active User Bar -->
+        <div class="bg-white/80 backdrop-blur-md p-4 rounded-xl shadow-sm border border-emerald-50 flex justify-between items-center px-6">
+            <div>
+                <span class="text-xs text-gray-400 block font-bold uppercase">Student</span>
+                <span id="exam-user-display" class="font-bold text-emerald-800 text-base md:text-lg"></span>
+            </div>
+            <div class="text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full text-xs font-bold">
+                📝 50 MCQs
+            </div>
+        </div>
+
+        <!-- မေးခွန်းများ စုစည်းရာ Form -->
+        <form id="physics-quiz-form" class="space-y-6"></form>
+
+        <!-- ဖြေဆိုပြီးကြောင်း တင်သွင်းရန် ခလုတ် -->
+        <button type="button" id="submit-exam-btn" 
+                class="w-full mt-10 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white font-extrabold py-4 px-6 rounded-xl shadow-lg transition-all duration-200 text-xl tracking-wider">
+            အဖြေများ တင်သွင်းမည်
+        </button>
+    </div>
+
+    <!-- 3. ရလဒ်ထွက်ပေါ်လာသည့် အပိုင်း -->
+    <div id="result-card" class="hidden bg-white rounded-2xl p-8 shadow-2xl border-2 border-emerald-500 max-w-lg mx-auto text-center space-y-6">
+        <div class="text-5xl">🎉</div>
+        <h2 class="text-3xl font-black text-emerald-800">ဖြေဆိုပြီးပါပြီ!</h2>
+        
+        <div class="py-4 border-y border-emerald-50 space-y-1">
+            <p class="text-gray-400 text-sm">ကျောင်းသား ID: <span id="res-id" class="font-bold text-gray-700"></span></p>
+            <p class="text-gray-700 text-lg">အမည်: <span id="res-name" class="font-bold text-gray-900 text-xl"></span></p>
+        </div>
+
+        <div class="space-y-1">
+            <p class="text-sm font-semibold text-gray-500 uppercase tracking-wider">ရရှိခဲ့သော ရမှတ်</p>
+            <div class="text-6xl font-black text-emerald-600" id="res-score-display">0 / 50</div>
+        </div>
+
+        <!-- Badges display -->
+        <div class="p-5 bg-emerald-50 rounded-2xl border border-emerald-100 inline-block px-10">
+            <span id="badge-icon" class="text-4xl block mb-1"></span>
+            <span id="badge-text" class="text-xl font-black uppercase tracking-wider text-emerald-800"></span>
+        </div>
+
+        <div class="p-4 bg-amber-50 border border-amber-200 rounded-xl mt-4">
+            <p class="text-sm text-amber-800 font-semibold">⚠️ ကျောင်းသားများသို့ ညွှန်ကြားချက်</p>
+            <p class="text-xs text-amber-700 mt-1">ဤရလဒ်စာမျက်နှာကို Screenshot (ဓာတ်ပုံ) သေချာစွာရိုက်ယူပြီး ဆရာ/မထံ ပေးပို့ပေးပါရန်။</p>
+        </div>
+    </div>
+
+</main>
+
+<!-- Footer -->
+<footer class="bg-emerald-950 text-white/40 text-center py-6 text-xs border-t border-emerald-900 mt-12">
+    &copy; 2026 Victory Land Federal School. All Rights Reserved.
+</footer>
+
+<script>
+    // --- ကျောင်းသားအမည်နှင့် ID စာရင်း ---
+    var studentDatabase = {
+        "11MM-001": "မောင်မြင့်မြတ်ကို",
+        "11MM-002": "မမေဖြိုးဦး",
+        "11MM-003": "နော်ခိုင်ဇာဝင့်သူ",
+        "11MM-005": "မောင်ခန့်လင်းလက်ပိုင်",
+        "11MM-006": "မနော်ပွင့်ဖူးမြိုင်",
+        "11MM-007": "မရွှေရည်ပြည့်ပြည့်",
+        "11MM-008": "မဝင်းလဲ့မှူးအိမ်",
+        "11MM-009": "မဆုမြတ်နဒီကျော်",
+        "11MM-010": "စောရိူင်းလင်းခိုင်"
+    };
+
+    // --- မေးခွန်း ၅၀ ခု၏ Database ---
+    var physicsQuestions = [
+        {
+            q: "When an object moves along a curved path in a two-dimensional plane, what must be true about its velocity and acceleration vectors?",
+            options: {
+                A: "They must always be parallel to each other.",
+                B: "They must always be perpendicular to each other.",
+                C: "The velocity vector is always tangential to the path, while the acceleration vector points towards the inside of the curve.",
+                D: "The acceleration vector is always tangential to the path, while the velocity vector points towards the center of curvature."
+            },
+            correct: "C"
+        },
+        {
+            q: "An object moves with constant speed along a curved path. Which of the following statements is correct regarding its motion?",
+            options: {
+                A: "The acceleration of the object is zero because the speed is constant.",
+                B: "The object is accelerated because the direction of its velocity vector is continuously changing.",
+                C: "The acceleration vector is parallel to the direction of motion.",
+                D: "The average velocity over any interval is always equal to its instantaneous velocity."
+            },
+            correct: "B"
+        },
+        {
+            q: "If the position vector of a particle is given by $\\vec{r} = x\\hat{i} + y\\hat{j}$, how is the direction of the displacement vector $\\Delta\\vec{r}$ from point P to Q determined?",
+            options: {
+                A: "$\\tan\\theta = \\Delta x / \\Delta y$",
+                B: "$\\tan\\theta = \\Delta y / \\Delta x$",
+                C: "$\\sin\\theta = \\Delta x / \\Delta r$",
+                D: "$\\cos\\theta = \\Delta y / \\Delta r$"
+            },
+            correct: "B"
+        },
+        {
+            q: "What is the fundamental difference between average velocity and instantaneous velocity in two-dimensional motion?",
+            options: {
+                A: "Average velocity is a scalar, while instantaneous velocity is a vector.",
+                B: "Average velocity is calculated over a finite time interval $\\Delta t_{1}$ whereas instantaneous velocity is the limit of average velocity as $\\Delta t \\to 0$",
+                C: "Instantaneous velocity always has a greater magnitude than average velocity.",
+                D: "Average velocity is always tangent to the curved path of the motion."
+            },
+            correct: "B"
+        },
+        {
+            q: "If a particle moving in a plane has a constant acceleration vector $\\vec{a}$, what can we conclude about its trajectory?",
+            options: {
+                A: "It must move in a straight line.",
+                B: "It must move in a perfect circle.",
+                C: "It will move in either a straight line or a parabolic path, depending on the initial velocity direction.",
+                D: "It will remain stationary."
+            },
+            correct: "C"
+        },
+        {
+            q: "A marble rolls off the edge of a horizontal table. At the instant it leaves the table, which of the following describes its horizontal acceleration ($a_x$) and vertical acceleration ($a_y$)? (Neglecting air resistance)",
+            options: {
+                A: "$a_x = 0$, $a_y = -g$",
+                B: "$a_x = -g$, $a_y = 0$",
+                C: "$a_x = -g$, $a_y = -g$",
+                D: "$a_x = 0$, $a_y = 0$"
+            },
+            correct: "A"
+        },
+        {
+            q: "Under what condition is the direction of the displacement vector identical to the direction of the average velocity vector?",
+            options: {
+                A: "Only when the motion is circular.",
+                B: "Always, by definition, since average velocity is the displacement divided by a positive scalar time interval.",
+                C: "Only when the acceleration is zero.",
+                D: "Only in one-dimensional motion."
+            },
+            correct: "B"
+        },
+        {
+            q: "If the coordinate positions of a moving object are given by $x = v_{0x} t$ and $y = v_{0y} t - \\frac{1}{2} g t^2$, what is the vertical component of the velocity at any time t?",
+            options: {
+                A: "$v_y = v_{0y} + g t$",
+                B: "$v_y = v_{0y} - g t$",
+                C: "$v_y = v_{0y} t$",
+                D: "$v_y = \\sqrt{v_{0y}^2 - 2gy}$"
+            },
+            correct: "B"
+        },
+        {
+            q: "Which of the following defines the instantaneous acceleration vector $\\vec{a}$?",
+            options: {
+                A: "$\\vec{a} = \\Delta\\vec{v} / \\Delta t$",
+                B: "$\\vec{a} = \\lim_{\\Delta t \\to 0} (\\Delta\\vec{v} / \\Delta t) = d\\vec{v}/dt$",
+                C: "$\\vec{a} = \\vec{v} / t$",
+                D: "$\\vec{a} = \\lim_{\\Delta t \\to 0} (\\Delta\\vec{r} / \\Delta t)$"
+            },
+            correct: "B"
+        },
+        {
+            q: "If an object is moving along a curved path in a plane, the magnitude of its instantaneous velocity is always equal to:",
+            options: {
+                A: "The magnitude of its average velocity.",
+                B: "The rate of change of its displacement.",
+                C: "The instantaneous speed of the object.",
+                D: "The length of the entire path divided by time."
+            },
+            correct: "C"
+        },
+        {
+            q: "A vector quantity in a plane has components $A_x$ and $A_y$. If both components are doubled, how does the direction angle $\\theta$ change?",
+            options: {
+                A: "The angle $\\theta$ is doubled.",
+                B: "The angle $\\theta$ is halved.",
+                C: "The angle $\\theta$ remains unchanged.",
+                D: "The angle $\\theta$ becomes four times larger."
+            },
+            correct: "C"
+        },
+        {
+            q: "For an object executing two-dimensional motion, if its instantaneous acceleration is perpendicular to its instantaneous velocity at all times, what type of path does it describe?",
+            options: {
+                A: "A straight line with changing speed.",
+                B: "A parabolic path.",
+                C: "A circular path at constant speed.",
+                D: "An elliptical path with varying speed."
+            },
+            correct: "C"
+        },
+        {
+            q: "In two-dimensional kinematics, the motion along the x-axis and the motion along the y-axis:",
+            options: {
+                A: "Are completely dependent on each other at every point.",
+                B: "Can be analyzed independently of each other.",
+                C: "Must have identical initial velocities.",
+                D: "Must have the same displacement at all times."
+            },
+            correct: "B"
+        },
+        {
+            q: "If a particle has a negative x-component of velocity and a positive y-component of velocity, in which quadrant does its instantaneous velocity vector point?",
+            options: {
+                A: "First Quadrant",
+                B: "Second Quadrant",
+                C: "Third Quadrant",
+                D: "Fourth Quadrant"
+            },
+            correct: "B"
+        },
+        {
+            q: "Under what condition can a body have a constant speed but a non-zero acceleration?",
+            options: {
+                A: "It is impossible; constant speed always implies zero acceleration.",
+                B: "When the body moves in a straight line with changing direction.",
+                C: "When the body moves along a curved path.",
+                D: "When the body is in free fall."
+            },
+            correct: "C"
+        },
+        {
+            q: "What is the defining characteristic of a projectile's trajectory (neglecting air resistance)?",
+            options: {
+                A: "The gravity is the only force acting upon it.",
+                B: "Both horizontal and vertical forces act upon it continuously.",
+                C: "It experiences a constant horizontal acceleration.",
+                D: "Its path is always a semi-circular arc."
+            },
+            correct: "A"
+        },
+        {
+            q: "For an ordinary projectile fired at an angle $\\theta$ above the horizontal, the horizontal component of its velocity ($v_x$):",
+            options: {
+                A: "Decreases continuously until it reaches the apex, then increases.",
+                B: "Remains constant throughout the entire flight.",
+                C: "Is zero at the maximum height.",
+                D: "Depends on the mass of the projectile."
+            },
+            correct: "B"
+        },
+        {
+            q: "At the highest point of a projectile's trajectory, which of the following is true?",
+            options: {
+                A: "Both velocity and acceleration are zero.",
+                B: "The velocity is zero, but acceleration is non-zero.",
+                C: "The vertical component of velocity is zero, but the horizontal component and acceleration are non-zero.",
+                D: "The velocity and acceleration vectors are parallel."
+            },
+            correct: "C"
+        },
+        {
+            q: "Two projectiles are launched at the same speed but at complementary angles (e.g., 30° and 60°). Assuming flat ground and no air resistance, how do their horizontal ranges compare?",
+            options: {
+                A: "The one launched at 60° has a greater range.",
+                B: "The one launched at 30° has a greater range.",
+                C: "They both have the exact same horizontal range.",
+                D: "The ranges cannot be compared without knowing their masses."
+            },
+            correct: "C"
+        },
+        {
+            q: "At what angle of launch $\\theta_0$ is the horizontal range of a projectile maximized?",
+            options: {
+                A: "30°",
+                B: "45°",
+                C: "60°",
+                D: "90°"
+            },
+            correct: "B"
+        },
+        {
+            q: "An object is projected horizontally from a high cliff with speed $v_0$. How does the time it takes to strike the ground below compare with an identical object dropped vertically from rest at the same height?",
+            options: {
+                A: "The horizontally projected object takes longer to land.",
+                B: "The dropped object takes longer to land.",
+                C: "They both hit the ground at the exact same time.",
+                D: "It depends on the initial horizontal speed $v_0$."
+            },
+            correct: "C"
+        },
+        {
+            q: "If a projectile is launched with an initial speed $v_0$ at an angle $\\theta_0$, the formula for its total time of flight T on a level ground is:",
+            options: {
+                A: "$T = v_0 \\sin\\theta_0 / g$",
+                B: "$T = 2v_0 \\sin\\theta_0 / g$",
+                C: "$T = v_0^2 \\sin(2\\theta_0) / g$",
+                D: "$T = \\sqrt{2H/g}$"
+            },
+            correct: "B"
+        },
+        {
+            q: "For a projectile, the maximum height H reached is proportional to:",
+            options: {
+                A: "The initial speed $v_0$.",
+                B: "The square of the initial vertical velocity component, $(v_0 \\sin\\theta_0)^2$.",
+                C: "The cosine of the launch angle, $\\cos\\theta_0$.",
+                D: "The total horizontal range R."
+            },
+            correct: "B"
+        },
+        {
+            q: "What is the shape of the path followed by a projectile as described by the relation between its vertical displacement y and horizontal displacement x?",
+            options: {
+                A: "Circular",
+                B: "Linear",
+                C: "Parabolic",
+                D: "Hyperbolic"
+            },
+            correct: "C"
+        },
+        {
+            q: "A heavy metal ball and a light tennis ball are projected horizontally from the same height with the same speed. Which one hits the ground first? (Neglecting air resistance)",
+            options: {
+                A: "The heavy metal ball.",
+                B: "The light tennis ball.",
+                C: "Both hit the ground at the same time because projectile motion is independent of mass.",
+                D: "Whichever has the smaller volume."
+            },
+            correct: "C"
+        },
+        {
+            q: "In horizontal projection, why is there no vertical component to the initial velocity ($v_{0y} = 0$)?",
+            options: {
+                A: "Because gravity does not act on horizontally moving bodies.",
+                B: "Because the launch is perfectly parallel to the horizontal surface.",
+                C: "Because the projectile's mass prevents vertical movement.",
+                D: "Because the horizontal range is infinite."
+            },
+            correct: "B"
+        },
+        {
+            q: "At what point of its trajectory does a projectile have its minimum speed?",
+            options: {
+                A: "At the point of launch.",
+                B: "Just before hitting the ground.",
+                C: "At the highest point of its path (apex).",
+                D: "Halfway to the highest point."
+            },
+            correct: "C"
+        },
+        {
+            q: "The mathematical relation $2 \\sin\\theta_0 \\cos\\theta_0 = \\sin 2\\theta_0$ is used in deriving which of the following projectile formulas?",
+            options: {
+                A: "Maximum Height (H)",
+                B: "Total Time of Flight (T)",
+                C: "Horizontal Range (R)",
+                D: "Instantaneous Velocity (v)"
+            },
+            correct: "C"
+        },
+        {
+            q: "An airplane flying horizontally at a constant speed drops a package. To an observer on the ground, what is the path of the package? (Neglecting air resistance)",
+            options: {
+                A: "A straight vertical line downwards.",
+                B: "A straight diagonal line forward.",
+                C: "A parabolic arc pointing forward and downward.",
+                D: "A circular curve."
+            },
+            correct: "C"
+        },
+        {
+            q: "In the scenario described in Question 29, where will the airplane be when the package strikes the ground?",
+            options: {
+                A: "Directly above the package.",
+                B: "Behind the package.",
+                C: "In front of the package.",
+                D: "It depends on the weight of the package."
+            },
+            correct: "A"
+        },
+        {
+            q: "What is the angle between the velocity vector and the acceleration vector of a projectile at its highest point?",
+            options: {
+                A: "0°",
+                B: "45°",
+                C: "90°",
+                D: "180°"
+            },
+            correct: "C"
+        },
+        {
+            q: "If the launch angle of a projectile is increased from 45° to 75° without changing the initial speed, what happens to the maximum height (H) and the horizontal range (R)?",
+            options: {
+                A: "Both H and R increase.",
+                B: "Both H and R decrease.",
+                C: "H increases, but R decreases.",
+                D: "H decreases, but R increases."
+            },
+            correct: "C"
+        },
+        {
+            q: "Why is the vertical motion of a projectile described as \"free fall\"?",
+            options: {
+                A: "Because it has no initial horizontal velocity.",
+                B: "Because gravity is the only accelerating force acting vertically.",
+                C: "Because it falls down eventually.",
+                D: "Because its acceleration is zero."
+            },
+            correct: "B"
+        },
+        {
+            q: "A projectile is launched at an angle $\\theta$. If we double the initial speed $v_0$, how does the horizontal range (R) change?",
+            options: {
+                A: "It is doubled.",
+                B: "It is halved.",
+                C: "It becomes four times larger.",
+                D: "It remains unchanged."
+            },
+            correct: "C"
+        },
+        {
+            q: "Which of the following equations represents the vertical displacement y as a function of time t for a projectile launched horizontally?",
+            options: {
+                A: "$y = v_0 t$",
+                B: "$y = -\\frac{1}{2}gt^2$",
+                C: "$y = v_0 t - \\frac{1}{2}gt^2$",
+                D: "$y = -gt$"
+            },
+            correct: "B"
+        },
+        {
+            q: "What is the definition of uniform circular motion?",
+            options: {
+                A: "Motion along a circular path with a constant velocity.",
+                B: "Motion along a circular path with a constant speed.",
+                C: "Motion where the displacement vector is constant.",
+                D: "Motion where the acceleration is zero."
+            },
+            correct: "B"
+        },
+        {
+            q: "In circular motion, the angular displacement $\\theta$ is mathematically defined as:",
+            options: {
+                A: "The ratio of radius to arc length $(\\theta = r / s)$.",
+                B: "The product of arc length and radius $(\\theta = s \\cdot r)$.",
+                C: "The ratio of arc length to radius $(\\theta = s / r)$.",
+                D: "The rate of change of linear speed."
+            },
+            correct: "C"
+        },
+        {
+            q: "How is 1 radian (rad) defined conceptually?",
+            options: {
+                A: "The angle subtended at the center of a circle by an arc whose length is equal to the diameter.",
+                B: "The angle subtended at the center of a circle by an arc whose length is equal to the radius.",
+                C: "An angle equal to exactly 360 degrees.",
+                D: "The total angular width of any circle."
+            },
+            correct: "B"
+        },
+        {
+            q: "Convert 1 complete revolution (rev) into radians.",
+            options: {
+                A: "$\\pi$ rad",
+                B: "$2\\pi$ rad",
+                C: 360,
+                D: "$\\pi/2$ rad"
+            },
+            correct: "B"
+        },
+        {
+            q: "What is the relation between linear velocity (v) and angular velocity $(\\omega)$ for a particle rotating at radius r?",
+            options: {
+                A: "$v = \\omega / r$",
+                B: "$v = r \\omega$",
+                C: "$v = r^2 \\omega$",
+                D: "$v = d\\omega / dt$"
+            },
+            correct: "B"
+        },
+        {
+            q: "In circular motion, what is the SI unit of angular speed $(\\omega)$?",
+            options: {
+                A: "deg / s",
+                B: "rpm (rev / min)",
+                C: "rad / s",
+                D: "m / s"
+            },
+            correct: "C"
+        },
+        {
+            q: "What does instantaneous angular acceleration $(\\alpha)$ measure?",
+            options: {
+                A: "The rate of change of linear speed.",
+                B: "The rate of change of angular displacement.",
+                C: "The limit of the ratio of change in angular velocity to the time interval as $\\Delta t \\to 0$.",
+                D: "The centrifugal pull on a rotating object."
+            },
+            correct: "C"
+        },
+        {
+            q: "What is the direction of the angular velocity vector $\\vec{\\omega}$ for a particle moving counter-clockwise in a circle in the xy-plane?",
+            options: {
+                A: "Tangential to the path of motion.",
+                B: "Radially outward from the center.",
+                C: "Along the axis of rotation (pointing out of the page / +z direction).",
+                D: "Radially inward toward the center."
+            },
+            correct: "C"
+        },
+        {
+            q: "The relation between tangential acceleration ($a_t$) and angular acceleration ($\\alpha$) is given by:",
+            options: {
+                A: "$a_t = \\alpha / r$",
+                B: "$a_t = r \\alpha$",
+                C: "$a_t = r \\omega^2$",
+                D: "$a_t = v^2 / r$"
+            },
+            correct: "B"
+        },
+        {
+            q: "If a satellite is orbiting the earth in a stable circular orbit, the force keeping it in orbit is:",
+            options: {
+                A: "Centrifugal force pointing outwards.",
+                B: "Gravitational pull acting as a centripetal force pointing towards the center of Earth.",
+                C: "The engine thrust pointing in the direction of motion.",
+                D: "Magnetic force from earth's poles."
+            },
+            correct: "B"
+        },
+        {
+            q: "If an object is moving in a circle and its angular speed is increasing, what accelerations does it experience?",
+            options: {
+                A: "Only centripetal (radial) acceleration.",
+                B: "Only tangential acceleration.",
+                C: "Both centripetal (radial) and tangential accelerations.",
+                D: "No acceleration because circular motion is uniform."
+            },
+            correct: "C"
+        },
+        {
+            q: "What happens to the centripetal acceleration of a car if its speed is doubled while traversing the same circular curve?",
+            options: {
+                A: "It is doubled.",
+                B: "It is halved.",
+                C: "It becomes four times larger.",
+                D: "It remains the same."
+            },
+            correct: "C"
+        },
+        {
+            q: "The SI unit of angular acceleration ($\\alpha$) is:",
+            options: {
+                A: "rad / s",
+                B: "rad / $s^2$",
+                C: "rev / s",
+                D: "m / $s^2$"
+            },
+            correct: "B"
+        },
+        {
+            q: "If a wheel turns through an angle of 30°, what is its displacement in radians?",
+            options: {
+                A: "$\\pi$ / 3 rad",
+                B: "$\\pi$ / 6 rad",
+                C: "$\\pi$ / 4 rad",
+                D: "$\\pi$ rad"
+            },
+            correct: "B"
+        },
+        {
+            q: "A stone is tied to a string and whirled in a horizontal circle. If the string suddenly breaks, the stone will:",
+            options: {
+                A: "Fly radially outward from the center.",
+                B: "Fly tangentially along its instantaneous velocity vector.",
+                C: "Spiral inwards to the center.",
+                D: "Stop immediately and fall straight down."
+            },
+            correct: "B"
+        }
+    ];
+
+    var selectedId = "";
+    var selectedName = "";
+
+    var studentIdInput = document.getElementById("student-id");
+    var namePanel = document.getElementById("name-panel");
+    var studentNameText = document.getElementById("student-name");
+    var startBtn = document.getElementById("start-btn");
+    var alertMsg = document.getElementById("alert-msg");
+
+    var loginCard = document.getElementById("login-card");
+    var examCard = document.getElementById("exam-card");
+    var resultCard = document.getElementById("result-card");
+    var physicsForm = document.getElementById("physics-quiz-form");
+    var examUserDisplay = document.getElementById("exam-user-display");
+
+    // ID စစ်ဆေးမှုစနစ် (ES5 Version)
+    studentIdInput.addEventListener("input", function() {
+        var val = studentIdInput.value.trim().toUpperCase();
+        var formatted = val.replace(/\s+/g, '-');
+        
+        if (formatted.length === 8 && !formatted.includes('-')) {
+            formatted = formatted.slice(0, 4) + '-' + formatted.slice(4);
+        }
+
+        if (studentDatabase[formatted]) {
+            selectedId = formatted;
+            selectedName = studentDatabase[formatted];
+            studentNameText.textContent = selectedName;
+            namePanel.classList.remove("hidden");
+            
+            startBtn.disabled = false;
+            startBtn.classList.remove("bg-gray-200", "text-gray-400", "cursor-not-allowed");
+            startBtn.classList.add("bg-emerald-600", "text-white", "hover:bg-emerald-700", "shadow-lg");
+            alertMsg.textContent = "";
+        } else {
+            namePanel.classList.add("hidden");
+            startBtn.disabled = true;
+            startBtn.classList.add("bg-gray-200", "text-gray-400", "cursor-not-allowed");
+            startBtn.classList.remove("bg-emerald-600", "text-white", "hover:bg-emerald-700", "shadow-lg");
+            selectedId = "";
+            selectedName = "";
+            if (val.length >= 8) {
+                alertMsg.textContent = "ကျောင်းသား ID မတွေ့ရှိပါ။ ဥပမာ- 11MM-001 ဟု ရိုက်ထည့်ပါ။";
+            } else {
+                alertMsg.textContent = "";
+            }
+        }
+    });
+
+    // စတင်ဖြေဆိုရန်
+    startBtn.addEventListener("click", function() {
+        if (!selectedId) return;
+        loginCard.classList.add("hidden");
+        examCard.classList.remove("hidden");
+        examUserDisplay.textContent = selectedId + " - " + selectedName;
+        
+        generateQuestions();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // မေးခွန်းများ Render ပြုလုပ်ခြင်း
+    function generateQuestions() {
+        physicsForm.innerHTML = "";
+        
+        for (var index = 0; index < physicsQuestions.length; index++) {
+            var item = physicsQuestions[index];
+            
+            var itemDiv = document.createElement("div");
+            itemDiv.className = "bg-white p-6 rounded-2xl shadow-sm border border-emerald-50/60 space-y-4";
+            
+            // မေးခွန်းခေါင်းစဉ်
+            var qHeader = document.createElement("div");
+            qHeader.className = "text-lg font-bold text-gray-800 flex items-start gap-3";
+            qHeader.innerHTML = '<span class="bg-emerald-600/10 text-emerald-800 text-sm px-3 py-1 rounded-lg font-extrabold flex-shrink-0">' + (index + 1) + '</span> <span class="leading-relaxed">' + item.q + '</span>';
+            itemDiv.appendChild(qHeader);
+
+            // ရွေးချယ်စရာ Options ၄ ခု
+            var gridOptions = document.createElement("div");
+            gridOptions.className = "grid grid-cols-1 md:grid-cols-2 gap-3";
+
+            var optionKeys = ["A", "B", "C", "D"];
+            for (var k = 0; k < optionKeys.length; k++) {
+                var key = optionKeys[k];
+                
+                var label = document.createElement("label");
+                label.className = "flex items-center gap-3 p-3.5 border border-gray-100 rounded-xl cursor-pointer hover:bg-emerald-50/40 hover:border-emerald-200 transition-all text-gray-700 font-medium";
+                
+                var radio = document.createElement("input");
+                radio.type = "radio";
+                radio.name = "q-" + index;
+                radio.value = key;
+                radio.className = "w-5 h-5 text-emerald-600 focus:ring-emerald-500 border-gray-300";
+
+                var optionText = document.createElement("span");
+                optionText.className = "text-sm md:text-base leading-normal";
+                optionText.innerHTML = '<strong class="text-emerald-800 mr-1">(' + key + ')</strong> ' + item.options[key];
+
+                label.appendChild(radio);
+                label.appendChild(optionText);
+                gridOptions.appendChild(label);
+            }
+
+            itemDiv.appendChild(gridOptions);
+            physicsForm.appendChild(itemDiv);
+        }
+        
+        if (window.MathJax && window.MathJax.typeset) {
+            MathJax.typeset();
+        }
+    }
+
+    // အဖြေများတင်သွင်းခြင်း
+    document.getElementById("submit-exam-btn").addEventListener("click", function() {
+        var unansweredList = [];
+        for (var idx = 0; idx < physicsQuestions.length; idx++) {
+            var isChecked = document.querySelector('input[name="q-' + idx + '"]:checked');
+            if (!isChecked) {
+                unansweredList.push(idx + 1);
+            }
+        }
+
+        if (unansweredList.length > 0) {
+            var proceed = confirm("⚠️ မေးခွန်းနံပါတ် (" + unansweredList.join(", ") + ") တို့ကို မရွေးချယ်ရသေးပါ။ သို့သော်လည်း အဖြေများကို သေချာပေါက် တင်သွင်းလိုပါသလား?");
+            if (!proceed) return;
+        } else {
+            var proceed = confirm("သင့်အဖြေများကို တင်သွင်းပြီး အမှတ်စစ်ဆေးရန် သေချာပါသလား?");
+            if (!proceed) return;
+        }
+
+        processGrading();
+    });
+
+    // အမှတ်စာရင်းတွက်ချက်ခြင်းနှင့် ရလဒ်ပြသခြင်းစနစ်
+    function processGrading() {
+        var totalMarks = 0;
+        for (var index = 0; index < physicsQuestions.length; index++) {
+            var checkedOption = document.querySelector('input[name="q-' + index + '"]:checked');
+            if (checkedOption && checkedOption.value === physicsQuestions[index].correct) {
+                totalMarks++;
+            }
+        }
+
+        var badgeName = "";
+        var badgeIcon = "";
+        
+        if (totalMarks >= 40 && totalMarks <= 50) {
+            badgeName = "Diamond State";
+            badgeIcon = "💎";
+        } else if (totalMarks >= 30 && totalMarks < 40) {
+            badgeName = "Ruby State";
+            badgeIcon = "🛑";
+        } else if (totalMarks >= 1 && totalMarks < 30) {
+            badgeName = "Pearl State";
+            badgeIcon = "⚪";
+        } else {
+            badgeName = "No State Earned";
+            badgeIcon = "📝";
+        }
+
+        document.getElementById("res-id").textContent = selectedId;
+        document.getElementById("res-name").textContent = selectedName;
+        document.getElementById("res-score-display").textContent = totalMarks + " / 50";
+        document.getElementById("badge-icon").textContent = badgeIcon;
+        document.getElementById("badge-text").textContent = badgeName;
+
+        examCard.classList.add("hidden");
+        resultCard.classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+</script>
+</body>
+</html>
+
+
